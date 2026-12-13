@@ -1,12 +1,15 @@
 # Yuuka's suspicion
 
 >You are Hayase Yuuka, a student from Millennium Science School. You have a bit of a tsundere streak, but most importantly, you are VERY, VERY suspicious of your Sensei. He keeps insisting that he isn't hiding anything from you. Hmph! As if you'd believe that! You've decided to sneak into his Shittim Chest and uncover all his little secrets. It's not like you're curious or anything! You're just making sure he isn't wasting school funds on something suspicious. But first, you have to find a way into SCHALE's files. It shouldn't be too hard, right? After all, you're from Millennium Science School!
-.
+
+
 **hint:** 
--Have you ever heard of CVE?
--Sensei must have put a path where Yuuka can travel !
-**author:** yuwkaa
-**category:** web
+- Have you ever heard of CVE?
+- Sensei must have put a path where Yuuka can travel !
+  
+ **author:** yuwkaa
+ 
+ **category:** web
 
 # Solve
 - Dựa vào hint đầu tiên, ta search thử CVE của author `yuwkaa`:)
@@ -17,9 +20,9 @@
 CVE:
 ![image](./02.png)
 
-:::warning
+
 Ta kì vọng sẽ tìm được lỗi `Path Traversal`. Thông qua, `api/blogging/files/{name}`
-:::
+
 - sau đó, ta dành thời gian để khám phá web, và tìm thấy post `Yuuka came by again`. Ta có thể thấy, post này có vẻ **khá được đầu tư**. Và với tư duy của một kỹ sư, ta nhận ra có vẻ sẽ có gì đó đáng ngờ ở đây.
 
 một vài `manh mối` ta tìm được:
@@ -31,6 +34,7 @@ Và:
 - ![image](./04.png)
 
 -> file `students.json` và `cover.png` có vẻ sẽ ở cùng thư mục.
+
 Bật `F12`, ta tìm được:
 ```html
 <img
@@ -43,10 +47,10 @@ Payload:
 ```
 http://45.122.249.68:10378/api/blogging/files/www?name=files/students.json
 ```
-:::warning
+
 Nhận thấy trang trả về `not_found.html`. mình quyết định BruteForce thêm `../` trước `files/students.json` cho tới khi thành công
 
-:::
+
 Và sau 4 lần thêm `../`, ta đã thành công tìm được Payload:
 ```
 http://45.122.249.68:10378/api/blogging/files/www?name=../../../../files/students.json
@@ -64,9 +68,9 @@ Tìm cách truy cập `file đáng ngờ này` bằng Payload:
 ```
 http://45.122.249.68:10378/api/blogging/files/www?name=../../../../files/schale_bank_transfer_2026-11.csv
 ```
-:::warning
+
 thay `students.json` bằng `schale_bank_transfer_2026-11.csv`
-:::
+
 
 🎉 AND BOOM WE FOUND THE FLAG!! 
 ![image](./06.png)
