@@ -10,12 +10,12 @@
 
 # Solve
 - Dựa vào hint đầu tiên, ta search thử CVE của author `yuwkaa`:)
-![01.png](./assets/01.png)
+![01.png](./01.png)
 
 >Actually, `yuwkaa` has more than 1 CVE. But somehow, I found the CVE, which is used to solve this challenge. **thank god!!**. [link of Yuwkaa's CVE.](https://www.cve.org/CVERecord?id=CVE-2026-125753)
 
 CVE:
-![image](https://hackmd.io/_uploads/SydlmYheml.png)
+![image](./02.png)
 
 :::warning
 Ta kì vọng sẽ tìm được lỗi `Path Traversal`. Thông qua, `api/blogging/files/{name}`
@@ -23,12 +23,12 @@ Ta kì vọng sẽ tìm được lỗi `Path Traversal`. Thông qua, `api/bloggi
 - sau đó, ta dành thời gian để khám phá web, và tìm thấy post `Yuuka came by again`. Ta có thể thấy, post này có vẻ **khá được đầu tư**. Và với tư duy của một kỹ sư, ta nhận ra có vẻ sẽ có gì đó đáng ngờ ở đây.
 
 một vài `manh mối` ta tìm được:
-- ![image](https://hackmd.io/_uploads/HJtkSK3x7x.png)
+- ![image](./03.png)
 
 -> file `students.json` và `cover.png` có vẻ nên được lưu ý. 
 
 Và:
-- ![image](https://hackmd.io/_uploads/ByfTVK3g7x.png)
+- ![image](./04.png)
 
 -> file `students.json` và `cover.png` có vẻ sẽ ở cùng thư mục.
 Bật `F12`, ta tìm được:
@@ -51,7 +51,7 @@ Và sau 4 lần thêm `../`, ta đã thành công tìm được Payload:
 ```
 http://45.122.249.68:10378/api/blogging/files/www?name=../../../../files/students.json
 ```
-![image](https://hackmd.io/_uploads/BkX0Ocnx7e.png)
+![image](./05.png)
 
 
 Kéo xuống cuối trang:
@@ -69,7 +69,7 @@ thay `students.json` bằng `schale_bank_transfer_2026-11.csv`
 :::
 
 🎉 AND BOOM WE FOUND THE FLAG!! 
-![image](https://hackmd.io/_uploads/S1ZPL52eQe.png)
+![image](./06.png)
 
 # flag
 W1{1_kn3w_y0u_4r3_h1d1ng_s0m3th1ng_s3ns31}
