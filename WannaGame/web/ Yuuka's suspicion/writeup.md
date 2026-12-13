@@ -9,15 +9,8 @@
 **category:** web
 
 # Solve
-- truy cập trang web:
-ta thấy 1 thứ đáng ngờ.
-![image](https://hackmd.io/_uploads/Bk3eWu3lXg.png)
-
-mở lên thử:
-![image](https://hackmd.io/_uploads/r1Q8WOngmx.png)
-sau đó thử `F12`, xem `source code` và `cookie` nhưng đáng tiếc là không có gì đáng ngờ.
-- tình hình có vẻ không khả quan lắm. Dựa vào hint đầu tiên, ta search thử CVE của author `yuwkaa`:)
-![image](https://hackmd.io/_uploads/BymAT_3eme.png)
+- Dựa vào hint đầu tiên, ta search thử CVE của author `yuwkaa`:)
+![01.png](./assets/01.png)
 
 >Actually, `yuwkaa` has more than 1 CVE. But somehow, I found the CVE, which is used to solve this challenge. **thank god!!**. [link of Yuwkaa's CVE.](https://www.cve.org/CVERecord?id=CVE-2026-125753)
 
